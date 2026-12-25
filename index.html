@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1a0e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <title>Captain Candy – Pioggia di Caramelle</title>
+  <meta name="claude:search" content="A vertical arcade catching game for phones. The player drags a finger to move a pirate captain holding an open barrel, catching falling candies while dodging rocks and grabbing power-ups like a magnet, a giant barrel and a shield. Bright pirate harbour scene with a ship on the sea; similar to classic fruit-catcher games.">  <link rel="stylesheet" href="catch.css">
+</head>
+<body>
+  <canvas id="cv" aria-label="Campo di gioco"></canvas>
+
+  <div id="hud" class="hidden">
+    <button id="b-pause" class="round" aria-label="Pausa">II</button>
+    <div id="lives"></div>
+    <div class="scorebox"><div id="score">0</div><div id="mult"></div></div>
+  </div>
+  <div id="fxbar" class="hidden"></div>
+  <div id="banner" class="hidden"></div>
+  <div id="hint" class="hidden"><div class="hand">👆</div><span data-t="hint"></span></div>
+
+  <section id="s-title" class="screen">
+    <img class="logo" src="assets/brand/logo-white.webp" alt="Captain Candy">
+    <h1 data-t="title"></h1>
+    <canvas id="portrait" width="320" height="320"></canvas>
+    <button id="b-play" class="big" data-t="play"></button>
+    <div class="best"><span data-t="best"></span>: <b id="best">0</b></div>
+    <div class="row">
+      <button id="b-sound" class="pill"></button>
+      <button id="b-music" class="pill"></button>
+      <button id="b-lang" class="pill"></button>
+    </div>
+    <div class="legend">
+      <div><span class="ico">🍬</span><span data-t="lgCandy"></span></div>
+      <div><span class="ico">🪨</span><span data-t="lgRock"></span></div>
+      <div><span class="ico">✨</span><span data-t="lgPower"></span></div>
+    </div>
+  </section>
+
+  <div id="modal" class="hidden" role="dialog" aria-modal="true">
+    <div class="panel">
+      <h2 id="m-title"></h2>
+      <div id="m-body"></div>
+      <div class="row" id="m-btns"></div>
+    </div>
+  </div>
+
+  <div id="rotate"><div>📱↕️</div><p data-t="rotate"></p></div>
+
+  <script src="core.js"></script>
+  <script src="save.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
